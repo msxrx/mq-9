@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mock test (30s)
+        run: |
+          echo "Event: ${{ github.event_name }} Ref: ${{ github.ref }}"
+          sleep 30
+          echo "Mock test passed"
